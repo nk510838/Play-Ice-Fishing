@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Ice Fishing Live | Winbolt</title>
   <meta name="description" content="Spin the wheel and catch big wins today on Ice Fishing Live" />
+  <link rel="preload" as="image" href="frame.avif" fetchpriority="high" />
+  <link rel="preload" as="image" href="girls.avif" media="(min-width: 901px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="girls_mob.avif" media="(max-width: 900px)" fetchpriority="high" />
   <link rel="preload" href="Inter-Bold.3Li24EpX.woff2" as="font" type="font/woff2" crossorigin />
   <style>
     @font-face {
@@ -60,16 +63,28 @@
     }
 
     .girls-desktop {
-      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -48%);
+      position: absolute; left: 50%; top: 68%; transform: translate(-50%, -30%);
       width: min(96vw, 1480px); pointer-events: none; z-index: 5; display: block;
     }
     .girls-desktop img { width: 100%; height: auto; display: block; }
 
     .girls-mobile {
-      display: none; position: absolute; top: 3%; left: 50%; transform: translateX(-50%);
-      width: 92%; max-width: 420px; z-index: 6; pointer-events: none;
+      display: none;
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: min(112vw, 520px);
+      max-width: none;
+      z-index: 6; /* Keep the character image behind the wheel */
+      pointer-events: none;
+      overflow: visible;
     }
-    .girls-mobile img { width: 100%; height: auto; display: block; }
+    .girls-mobile img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
 
     .wheel-wrap {
       position: relative; z-index: 15;
@@ -194,7 +209,14 @@
       .bg-desktop { display: none; }
       .bg-mobile { display: block; }
       .girls-desktop { display: none; }
-      .girls-mobile { display: block; top: 5%; }
+      .girls-mobile {
+        display: block;
+        top: -2%;
+        left: 58%;
+        transform: translateX(-50%);
+        width: min(112vw, 520px);
+        z-index: 6;
+      }
 
       .header { padding-top: max(12px, env(safe-area-inset-top)); }
       .logo { height: 46px; }
@@ -206,7 +228,12 @@
       }
 
       .stage { align-items: flex-end; }
-      .wheel-wrap { width: min(82vw, 350px); margin-bottom: 0; }
+      .wheel-wrap {
+        width: min(82vw, 350px);
+        margin-bottom: 0;
+        position: relative;
+        z-index: 15; /* Wheel stays in front and naturally hides the lower body */
+      }
 
       .seg-inner {
         width: 76px;
@@ -224,7 +251,7 @@
     @media (max-width: 380px) {
       .wheel-wrap { width: 88vw; }
       .title { width: 97%; font-size: clamp(14px, 4vw, 16px); line-height: 1.14; }
-      .girls-mobile { top: 3%; width: 96%; }
+      .girls-mobile { top: -1%; left: 58%; width: min(116vw, 520px); }
       .logo { height: 40px; }
       .footer-logo img { height: 36px; }
       .seg-inner { width: 68px; left: -34px; font-size: 7px; }
@@ -245,24 +272,24 @@
     <div class="bg bg-mobile" aria-hidden="true"></div>
 
     <header class="header">
-      <img class="logo" src="winboltlogo.png" alt="Winbolt" />
+      <img class="logo" src="winboltlogo.png" alt="Winbolt" decoding="async" />
     </header>
 
     <h1 class="title"><span class="title-main">SPIN THE WHEEL AND CATCH BIG WINS</span><span class="title-last">TODAY</span></h1>
 
     <div class="stage">
-      <div class="girls-desktop"><img src="girls.png" alt="" /></div>
-      <div class="girls-mobile"><img src="girls_mob.png" alt="" /></div>
+      <div class="girls-desktop"><img src="girls.avif" alt="" width="2048" height="957" loading="eager" fetchpriority="high" decoding="async" /></div>
+      <div class="girls-mobile"><img src="girls_mob.avif" alt="" width="1068" height="622" loading="eager" fetchpriority="high" decoding="async" /></div>
 
       <div class="wheel-wrap">
         <div class="wheel-inner">
           <div class="disk" id="disk">
-            <img class="disk-img" src="disk.png" alt="" />
+            <img class="disk-img" src="disk.png" alt="" decoding="async" />
             <div class="segments" id="segments"></div>
           </div>
-          <img class="frame" src="frame.png" alt="" />
+          <img class="frame" src="frame.avif" alt="" width="1380" height="1380" loading="eager" fetchpriority="high" decoding="async" />
           <div class="center-logo">
-            <img src="game.png" alt="Ice Fishing Live" />
+            <img src="game.png" alt="Ice Fishing Live" decoding="async" />
           </div>
         </div>
       </div>
@@ -270,8 +297,8 @@
 
     <div class="cta-wrap">
       <button class="play-btn" id="playBtn" type="button" aria-label="Play">
-        <img class="play-desktop" src="button.png" alt="" />
-        <img class="play-mobile" src="button_mob.png" alt="" />
+        <img class="play-desktop" src="button.png" alt="" decoding="async" />
+        <img class="play-mobile" src="button_mob.png" alt="" decoding="async" />
         <span class="play-label">PLAY</span>
       </button>
     </div>
